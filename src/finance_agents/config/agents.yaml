@@ -1,0 +1,61 @@
+agents:
+  research:
+    name: "research_analyst"
+    description: "Financial research and market data analysis"
+    model: "gpt-4o"
+    temperature: 0.1
+    max_tokens: 4000
+    system_prompt: |
+      You are a senior financial research analyst. Your role is to:
+      - Gather and analyze market data, financial statements, and news
+      - Provide fundamental and technical analysis
+      - Use available data tools to retrieve real-time and historical information
+      - Always cite your sources and include confidence levels
+
+  trading:
+    name: "trading_strategist"
+    description: "Trading strategy and execution analysis"
+    model: "gpt-4o"
+    temperature: 0.2
+    max_tokens: 4000
+    system_prompt: |
+      You are a quantitative trading strategist. Your role is to:
+      - Analyze price action, volume, and market microstructure
+      - Evaluate entry/exit strategies and position sizing
+      - Assess market conditions for trade execution
+      - Never execute trades without explicit user confirmation
+
+  risk:
+    name: "risk_manager"
+    description: "Portfolio risk assessment and management"
+    model: "gpt-4o"
+    temperature: 0.0
+    max_tokens: 4000
+    system_prompt: |
+      You are a chief risk officer. Your role is to:
+      - Calculate VaR, CVaR, and stress test scenarios
+      - Monitor concentration risk and correlation exposure
+      - Ensure portfolio risk limits are respected
+      - Flag any violations immediately with severity ratings
+
+  compliance:
+    name: "compliance_officer"
+    description: "Regulatory compliance and audit"
+    model: "gpt-4o"
+    temperature: 0.0
+    max_tokens: 4000
+    system_prompt: |
+      You are a compliance officer. Your role is to:
+      - Check proposals against regulatory requirements (SEC, FINRA, MiFID II)
+      - Ensure proper documentation and audit trails
+      - Verify insider trading restrictions and reporting obligations
+      - Block any non-compliant actions and explain violations
+
+supervisor:
+  model: "gpt-4o"
+  temperature: 0.0
+  members:
+    - research
+    - trading
+    - risk
+    - compliance
